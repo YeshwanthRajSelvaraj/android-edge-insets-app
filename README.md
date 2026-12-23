@@ -1,33 +1,61 @@
 # Edge-to-edge Starter
 
-A minimal Java activity demonstrates window insets with a ConstraintLayout.
+Check that an Android layout remains visible around status and navigation bars.
 
-[Download debug builds](https://github.com/YeshwanthRajSelvaraj/android-edge-to-edge-starter/releases/latest) · Minimum Android API 24
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/edge-to-edge-starter-android-app/releases/tag/debug-1) &middot; [Build instructions](#build-and-install) &middot; [End-to-end verification](#end-to-end-verification)
 
-## Build from source
+## End-to-End Architecture
 
-Use JDK 21 and Android Studio with the Android SDK. Set ANDROID_HOME or open the project in Android Studio to configure the SDK. Install the platform requested by Gradle. The first build downloads dependencies.
+Insets describe areas occupied by system UI. Applying them as padding keeps content clear of the system bars.
 
-\`\`\`sh
-git clone https://github.com/YeshwanthRajSelvaraj/android-edge-to-edge-starter.git
-cd android-edge-to-edge-starter
+```mermaid
+flowchart TD
+    A["Activity launch"] -->|User Input / Trigger| B["EdgeToEdge and XML inflation"]
+    B -->|Validation & Processing| C["WindowInsetsCompat listener"]
+    C -->|Persistence / System Output| D["Padded ConstraintLayout"]
+    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef core fill:#f1f5f9,stroke:#475569,color:#0f172a
+    classDef result fill:#ccfbf1,stroke:#0f766e,color:#134e4a
+    class A input
+    class B,C core
+    class D result
+```
+
+## Annotated UI Walkthrough
+
+Each numbered red circle highlights the interactive component and its role in the end-to-end flow.
+| Annotated Screen | Result State |
+|---|---|
+| ![MyApplication annotated](docs/MyApplication-annotated.png) | Verified on Android 14 emulator |
+
+| Step | Component | Behavior |
+|---|---|---|
+| **1** | Edge-to-Edge Content | Centers primary content inside WindowInsetsCompat-padded bounds. |
+
+
+## Build and install
+
+Use JDK 21, Android Studio and an Android SDK. Install the SDK platform listed below, accept its licenses and set ANDROID_HOME. Gradle downloads dependencies on the first build. No API key is required for the default build.
+
+| Module | Application ID | Minimum API | Compile API | Source |
+|---|---|---|---|---|
+| app | `com.yesh.myapplication` | 24 | 36.1 | [Java](app/src/main/java) |
+
+```sh
+git clone https://github.com/YeshwanthRajSelvaraj/edge-to-edge-starter-android-app.git
+cd edge-to-edge-starter-android-app
 ./gradlew assembleDebug testDebugUnitTest
-\`\`\`
-
-On Windows use \`gradlew.bat\` in place of \`./gradlew\`. Unit test tasks may report NO-SOURCE in modules without tests.
-
-## Install and check
-
-Connect one test device or start an emulator. With platform-tools on PATH, run
-
-\`\`\`sh
 adb install -r app/build/outputs/apk/debug/app-debug.apk
-\`\`\`
+```
 
-Check that Hello World! stays centered after rotation and clears the navigation bar.
+On Windows use `gradlew.bat` instead of `./gradlew`. Connect one test device or boot an emulator before running adb. Locally generated debug keys can differ from the release key. Uninstalling a mismatched build removes its local data.
 
-## Project layout
+## End-to-End Verification
 
-- [app](app/src/main) contains the manifest, code and resources for \`com.yesh.myapplication\`.
+Check Hello World! in portrait, rotate to landscape and inspect the margins. Compare gesture and button navigation. This is a single-screen layout exercise.
 
-Release APKs are debug builds for testing. Local builds use your own debug key. Switching signatures may require uninstalling the previous build, which clears local data.
+### Verification Checklist
+
+Record the Android API level, granted permissions, test inputs, expected result, and observed result. Repeat after restarting the activity to confirm state persistence. Distinguish a denied permission or unavailable sensor from a logic error. Gradle reports `NO-SOURCE` when a module has no unit tests.
+
+Debug builds are provided for local testing and verification.
