@@ -2,7 +2,7 @@
 
 Check that an Android layout remains visible around status and navigation bars.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-edge-to-edge-insets/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-edge-insets-app/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
@@ -52,8 +52,8 @@ Use **JDK 21**, Android Studio, and an Android SDK with the target platform inst
 | `app` | `com.yesh.myapplication` | 24 | 36.1 | [Java](app/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/android-edge-to-edge-insets.git
-cd android-edge-to-edge-insets
+git clone https://github.com/YeshwanthRajSelvaraj/android-edge-insets-app.git
+cd android-edge-insets-app
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
