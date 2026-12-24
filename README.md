@@ -71,3 +71,7 @@ Check Hello World! in portrait, rotate to landscape and inspect the margins. Com
 - Distinguish denied permissions or unavailable emulator sensors from application logic errors.
 
 Debug builds are provided for local testing and verification.
+
+---
+
+If you find this project useful, please consider giving it a ⭐ star!
